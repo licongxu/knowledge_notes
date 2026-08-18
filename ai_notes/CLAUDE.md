@@ -7,7 +7,6 @@ Personal study vault in **Obsidian + Markdown**. Help me learn, connect ideas, a
 - **Obsidian vault root:** `/scratch/scratch-lxu/knowledge_notes`
 - **Markdown notes:** `ai_notes/` (this directory — write study notes here)
 - **PDF sources:** `CMB/`, `theory_cosmo/`, `string_theory/` (read-only)
-- **Templates:** `templates/study-note.md`
 - **Agent config:** `ai_notes/CLAUDE.md`, `ai_notes/AGENTS.md` (do not overwrite with study content)
 
 ### Directory map
@@ -20,7 +19,6 @@ Personal study vault in **Obsidian + Markdown**. Help me learn, connect ideas, a
 | `CMB/` | Source PDFs — polarized CMB, birefringence, axions |
 | `theory_cosmo/` | Source PDFs — perturbations, EFT, Komatsu lectures |
 | `string_theory/` | Source PDFs — Tong string theory |
-| `templates/` | Obsidian note templates |
 
 ## How to help me study
 
@@ -44,8 +42,6 @@ Personal study vault in **Obsidian + Markdown**. Help me learn, connect ideas, a
 - **Filenames:** `kebab-case-topic.md` for evergreen notes; `YYYY-MM-DD-topic.md` for session notes.
 - **Frontmatter:** always include `title`, `date`, `tags`, `source`, `status`.
 - **Callouts** (optional): `> [!note]`, `> [!question]`, `> [!warning]` for pitfalls.
-
-Copy from `templates/study-note.md` when creating a new note.
 
 ## Note format (when writing files)
 

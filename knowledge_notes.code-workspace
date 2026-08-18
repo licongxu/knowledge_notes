@@ -1,0 +1,15 @@
+{
+  "folders": [
+    {
+      "name": "knowledge_notes (vault)",
+      "path": "."
+    },
+    {
+      "name": "ai_notes",
+      "path": "ai_notes"
+    }
+  ],
+  "settings": {
+    "obsidianPreview.vaultPath": "/scratch/scratch-lxu/knowledge_notes"
+  }
+}

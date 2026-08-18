@@ -83,6 +83,6 @@ $$
 
 - [[cosmic birefringence]] — downstream topic; Marsh §9.3 & §9.9
 - [[EFT of large-scale structure]]
+- [[axion fundamentals]] — strong-CP, PQ mechanism, SSB & string axions (the foundations)
 - [[strong-CP problem]]
 - [[string theory axions]]
-- [[00 Home|Home]]
