@@ -9,6 +9,7 @@ tags:
 source: "[[axion_cosmology_review]]"
 prerequisites:
   - "[[axion-cosmology-intro]]"
+  - "[[qcd-gtilde-total-derivative]]"
 status: draft
 aliases:
   - Strong-CP & Peccei-Quinn
@@ -106,6 +107,7 @@ with $g_{a\gamma}\sim \dfrac{\alpha}{2\pi f_a}\times(\text{charge factor})$ (mod
 
 ## Related
 
+- [[qcd-gtilde-total-derivative]] — the QCD background this note assumes (field strength, dual, $G\tilde G$ total derivative, $\theta$-term & topology)
 - [[axion-cosmology-intro]] — the intro this note supports
 - [[cosmic birefringence]] — the downstream CMB application
 - [[string theory axions]] — the rigorous string-theory side
