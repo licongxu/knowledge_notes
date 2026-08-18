@@ -5,25 +5,22 @@ Personal study vault in **Obsidian + Markdown**. Help me learn, connect ideas, a
 ## Project overview
 
 - **Obsidian vault root:** `/scratch/scratch-lxu/knowledge_notes`
-- **Markdown notes:** `notes/` (mirror topic subfolders)
+- **Markdown notes:** `ai_notes/` (this directory — write study notes here)
 - **PDF sources:** `CMB/`, `theory_cosmo/`, `string_theory/` (read-only)
 - **Templates:** `templates/study-note.md`
-- **Agent context:** `ai_notes/` (this directory)
-- **Home note:** `notes/00 Home.md`
+- **Agent config:** `ai_notes/CLAUDE.md`, `ai_notes/AGENTS.md` (do not overwrite with study content)
 
 ### Directory map
 
 | Path | Contents |
 |------|----------|
-| `notes/` | Obsidian Markdown notes (write here) |
-| `notes/CMB/` | CMB topic notes |
-| `notes/theory_cosmo/` | LSS, EFT, halo model, parity violation |
-| `notes/string_theory/` | String theory notes |
+| `ai_notes/` | Obsidian Markdown study notes **and** agent instructions |
+| `ai_notes/CLAUDE.md` | Agent entrypoint (this file) |
+| `ai_notes/AGENTS.md` | Symlink → `CLAUDE.md` (Qwen / Cursor) |
 | `CMB/` | Source PDFs — polarized CMB, birefringence, axions |
 | `theory_cosmo/` | Source PDFs — perturbations, EFT, Komatsu lectures |
 | `string_theory/` | Source PDFs — Tong string theory |
 | `templates/` | Obsidian note templates |
-| `ai_notes/` | Agent instructions (this file) |
 
 ## How to help me study
 
@@ -37,19 +34,22 @@ Personal study vault in **Obsidian + Markdown**. Help me learn, connect ideas, a
 ## Obsidian conventions
 
 - **Vault:** open `/scratch/scratch-lxu/knowledge_notes` as the Obsidian vault.
-- **Write notes in** `notes/<topic>/`, not next to PDFs.
+- **Write notes in** `ai_notes/` as `kebab-case-topic.md` — flat folder, topic via YAML `tags:`.
+- **Do not** write study notes in `CMB/`, `theory_cosmo/`, or `string_theory/` (PDFs only).
+- **Do not** edit `CLAUDE.md` or `AGENTS.md` unless I ask to change agent instructions.
 - **Link notes:** `[[note name]]` or `[[note name|display text]]`.
-- **Link PDFs:** `[[eftcosmowhitepaper]]` (Obsidian resolves by filename in vault).
+- **Link PDFs:** `[[axion_cosmology_review]]` (Obsidian resolves by filename in vault).
 - **Tags:** YAML `tags:` list and/or inline `#tag` (prefer YAML for status/topic).
 - **Math:** `$...$` inline, `$$...$$` display blocks (Obsidian LaTeX).
 - **Filenames:** `kebab-case-topic.md` for evergreen notes; `YYYY-MM-DD-topic.md` for session notes.
 - **Frontmatter:** always include `title`, `date`, `tags`, `source`, `status`.
-- **Do not** use HTML in notes unless needed for Obsidian embeds.
 - **Callouts** (optional): `> [!note]`, `> [!question]`, `> [!warning]` for pitfalls.
 
 Copy from `templates/study-note.md` when creating a new note.
 
 ## Note format (when writing files)
+
+Save to `ai_notes/<name>.md`:
 
 ```markdown
 ---
@@ -91,7 +91,7 @@ $$
 
 ## Related
 - [[birefringence overview]]
-- [[CMB/axion cosmology review]]
+- [[axion-cosmology-intro]]
 ```
 
 For long derivations, show steps; skip algebra I can do myself unless I ask for full detail.
@@ -109,7 +109,7 @@ No build system. Typical tasks:
 
 - Summarize or explain a PDF (I may paste excerpts or point to a path)
 - Check a derivation or dimensional analysis
-- Draft or refine Markdown notes in `notes/<topic>/`
+- Draft or refine Markdown notes in `ai_notes/`
 - Build concept maps or reading order across the vault
 
 If you run Python/sympy for a check, keep scripts minimal and disposable in `ai_notes/` unless I ask to keep them.
@@ -123,9 +123,9 @@ If you run Python/sympy for a check, keep scripts minimal and disposable in `ai_
 
 ## Qwen / agent specifics
 
-- Loaded via `AGENTS.md` → symlink to this file.
+- Vault root `AGENTS.md` → `ai_notes/CLAUDE.md`; local `ai_notes/AGENTS.md` → `CLAUDE.md`.
 - Run `/memory show` in Qwen Code to confirm context is active.
-- For Claude Code: this file is the entrypoint (`CLAUDE.md`).
+- For Claude Code: `ai_notes/CLAUDE.md` is the entrypoint.
 
 ## Session start (optional)
 
