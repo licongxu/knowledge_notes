@@ -16,6 +16,15 @@ Personal knowledge vault (Obsidian + Markdown) for theoretical physics study not
 - `⚠` flags mark values/conventions that should be checked against the reference.
 - Math in `$...$` / `$$...$$` (MathJax); cross-links via `[[wikilinks]]`; PDFs link as `[[pdf_basename]]`.
 
+## Using with Obsidian
+
+1. In Obsidian: **Open folder as vault** → select this `cosmo-vault/` directory.
+2. No plugins needed — MathJax math, `[[wikilinks]]`, and callouts (`> [!warning]`) are all core features.
+3. PDFs link by basename: `[[birefringence_p18]]` opens `CMB/birefringence_p18.pdf` (works while the basename is unique).
+4. `ai_notes/CLAUDE.md` is AI-agent context, not a study note — ignore it in graph view.
+5. `.obsidian/`: shared settings are tracked; per-machine files (workspace, plugins) are git-ignored.
+6. Version control: Obsidian does no git — `git status` / `git add` / `git commit` / `git push` from a terminal.
+
 ## Development
 
 This repository is developed with qwen3.8-27b-nvfp4 local LLM (via Qwen Code).
