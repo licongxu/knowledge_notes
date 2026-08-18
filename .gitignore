@@ -1,0 +1,6 @@
+# macOS
+.DS_Store
+
+# Obsidian per-machine workspace state (keep shared .obsidian config)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
