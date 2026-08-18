@@ -4,3 +4,10 @@
 # Obsidian per-machine workspace state (keep shared .obsidian config)
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
+
+# Editor / OS (per-machine)
+.vscode/
+*.code-workspace
+.obsidian/plugins/
+.obsidian/core-plugins.json
+.obsidian/community-plugins.json
