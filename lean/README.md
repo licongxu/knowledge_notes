@@ -31,7 +31,7 @@ These are *identities given the usual background assumptions*, not a derivation 
 
 ## Human-readable proofs
 
-Obsidian notes in `ai_notes/lean_proofs/` (same maths, written as ordinary proofs):
+Ordinary-language proofs live in `lean/proofs/` (paired with the `.lean` modules):
 
 - [[flrw-continuity-scaling]] ↔ `CosmoProofs/FLRW.lean`
 - [[flat-lcdm-e2]] ↔ `CosmoProofs/LCDM.lean`

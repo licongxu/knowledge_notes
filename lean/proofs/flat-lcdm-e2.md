@@ -6,7 +6,7 @@ tags:
   - cosmology
   - lcdm
   - demo
-source: "lean/CosmoProofs/LCDM.lean"
+source: "CosmoProofs/LCDM.lean"
 prerequisites:
   - "[[flrw-continuity-scaling]]"
 status: demo
@@ -17,7 +17,7 @@ aliases:
 
 # Flat ΛCDM Hubble function $E^2(a)$
 
-> **Lean:** `lean/CosmoProofs/LCDM.lean`
+> **Lean:** `CosmoProofs/LCDM.lean`
 > **Status:** demo — pure algebra once $E^2$ is *defined*. Lean is not deriving the Friedmann equation from the Einstein tensor.
 
 ## Setup (physics input)

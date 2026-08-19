@@ -6,7 +6,7 @@ tags:
   - cosmology
   - flrw
   - demo
-source: "lean/CosmoProofs/FLRW.lean"
+source: "CosmoProofs/FLRW.lean"
 prerequisites:
   - "[[lean-proofs-index]]"
 status: demo
@@ -17,7 +17,7 @@ aliases:
 
 # FLRW continuity ⇒ density scaling
 
-> **Lean:** `lean/CosmoProofs/FLRW.lean`
+> **Lean:** `CosmoProofs/FLRW.lean`
 > **Status:** demo — a textbook identity, used to show the Lean workflow.
 > **Input, not proved:** the continuity equation itself (in GR it comes from $\nabla_\mu T^{\mu\nu}=0$ in FLRW). What is proved is the *integral* of that ODE.
 

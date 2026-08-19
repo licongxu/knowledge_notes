@@ -6,7 +6,7 @@ tags:
   - cmb_birefringence
   - axion
   - demo
-source: "lean/CosmoProofs/Birefringence.lean"
+source: "CosmoProofs/Birefringence.lean"
 prerequisites:
   - "[[cosmic birefringence]]"
 status: demo
@@ -17,7 +17,7 @@ aliases:
 
 # Isotropic cosmic birefringence rotation
 
-> **Lean:** `lean/CosmoProofs/Birefringence.lean`
+> **Lean:** `CosmoProofs/Birefringence.lean`
 > **Status:** demo — algebra of the *definition* of $\beta$. The QED / ALP origin of that formula is an input (Carroll 1998; vault note [[cosmic birefringence]]).
 
 ## Physics input (not proved here)

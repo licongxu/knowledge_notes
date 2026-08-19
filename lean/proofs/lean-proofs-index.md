@@ -6,7 +6,7 @@ tags:
   - cosmology
   - demo
   - draft
-source: "lean/ (CosmoProofs)"
+source: "lean/CosmoProofs"
 prerequisites: []
 status: demo
 aliases:
@@ -17,17 +17,16 @@ aliases:
 
 # Lean proof demos — index
 
-> **Lean code lives in** `lean/` (a Lake project, not study notes).
-> **Human-readable maths lives here.** Each note is the proof the corresponding `.lean` file checks.
-> These cosmology examples are **demos** of the workflow. Later work can be heavier; the kernel check is the same: `lake build` exit 0.
+> Lean modules are in `lean/CosmoProofs/`. These notes (same folder tree: `lean/proofs/`) are the ordinary-language proofs those files check.
+> Cosmology examples are **demos**. Later work can be heavier; the kernel check is the same: `lake build` exit 0.
 
 ## Layout
 
 | human-readable proof | Lean module | what is actually checked |
 |---|---|---|
-| [[flrw-continuity-scaling]] | `lean/CosmoProofs/FLRW.lean` | continuity $+\,w$ constant $\Rightarrow$ $\rho a^{3(1+w)}$ conserved |
-| [[flat-lcdm-e2]] | `lean/CosmoProofs/LCDM.lean` | algebra of $E^2(a)$ and $\Omega$ closure at $a=1$ |
-| [[isotropic-birefringence-rotation]] | `lean/CosmoProofs/Birefringence.lean` | algebra of $\beta=\tfrac12 g_{\phi\gamma}\Delta\phi$ |
+| [[flrw-continuity-scaling]] | `CosmoProofs/FLRW.lean` | continuity $+\,w$ constant $\Rightarrow$ $\rho a^{3(1+w)}$ conserved |
+| [[flat-lcdm-e2]] | `CosmoProofs/LCDM.lean` | algebra of $E^2(a)$ and $\Omega$ closure at $a=1$ |
+| [[isotropic-birefringence-rotation]] | `CosmoProofs/Birefringence.lean` | algebra of $\beta=\tfrac12 g_{\phi\gamma}\Delta\phi$ |
 
 ## How to check the Lean
 
