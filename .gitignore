@@ -11,3 +11,6 @@
 .obsidian/plugins/
 .obsidian/core-plugins.json
 .obsidian/community-plugins.json
+
+# Lean / Lake build artifacts (toolchain + Mathlib cache live outside git)
+**/.lake/
