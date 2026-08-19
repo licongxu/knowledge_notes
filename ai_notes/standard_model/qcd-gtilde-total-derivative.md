@@ -142,6 +142,7 @@ $$n \equiv \frac{g_s^2}{32\pi^2}\int d^4x\, G^a_{\mu\nu}\tilde G^{a\mu\nu} \in \
 
 ## Related
 
+- [[standard-model-refresher]] — the broader SM this QCD corner sits in (gauge group, content, EWSB)
 - [[axion-fundamentals]] — the strong-CP + Peccei–Quinn note this one supports
 - [[axion-cosmology-intro]]
 - [[cosmic birefringence]] — downstream: the axion–photon coupling $a\,F\tilde F$
