@@ -19,6 +19,8 @@ aliases:
 
 # Axion fundamentals — strong-CP, Peccei–Quinn, SSB & string axions
 
+> 中文版: [[axion-fundamentals-zh]]
+
 > **Goal:** explain, at your current level, the four things referenced in [[axion-cosmology-intro]] — the strong-CP problem, the Peccei–Quinn (PQ) solution, how spontaneous symmetry breaking produces the axion, and what a string axion is — with the key equations.
 > **Source:** [[axion_cosmology_review]] §2 (Models) + standard QCD-axion physics.
 > **Prereq level:** vague SSB assumed; no string theory assumed.

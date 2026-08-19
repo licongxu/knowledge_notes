@@ -20,6 +20,8 @@ aliases:
 
 # Axion cosmology — introduction
 
+> 中文版: [[axion-cosmology-intro-zh]]
+
 > **Source:** [[axion_cosmology_review]] (§1, pp. 3–5); online arXiv:1510.07633 (Marsh, *Axion Cosmology*)
 > **Foundational refs cited in §1:** Weinberg (1989) — the "crisis" framing; Peccei–Quinn (1977); QCD axion (Wilczek / Weinberg, 1978); prototype models KSVZ & DFSZ (1980)
 > **Prerequisites:** [[FRW cosmology]], [[inflation]], [[CMB polarization]], [[strong-CP problem]]

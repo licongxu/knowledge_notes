@@ -18,6 +18,8 @@ aliases:
 
 # QCD refresher — $G\tilde G$ is a total derivative, and why that matters
 
+> 中文版: [[qcd-gtilde-total-derivative-zh]]
+
 > **Goal:** fill in the QCD background that [[axion-fundamentals]] takes for granted — what the gluon field strength $G^a_{\mu\nu}$ and its dual $\tilde G^{a\mu\nu}$ are, why they form a total-derivative operator, and the conceptual crux: **why a "total derivative" is allowed in the Lagrangian and, in fact, carries physics.**
 > **Source:** [[SM_david_tong]] §3.4 *The Theta Term* (pp. 139–145) and §4.2.1 *The Theta Term Revisited* (pp. 161–163).
 > **Verified:** the identity $G\tilde G = 2\,\partial_\mu K^\mu$ below was checked **exactly** with sympy (all 4D components, structure constants kept symbolic — re-run with `python3 check-gtilde-identity.py` next to this note).

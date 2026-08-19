@@ -15,6 +15,7 @@ Personal knowledge vault (Obsidian + Markdown) for theoretical physics study not
 - Notes are **drafts**: they summarize and cite (arXiv IDs, book chapters) but are not the primary sources — re-verify numbers before using them.
 - `⚠` flags mark values/conventions that should be checked against the reference.
 - Math in `$...$` / `$$...$$` (MathJax); cross-links via `[[wikilinks]]`; PDFs link as `[[pdf_basename]]`.
+- Bilingual: each note has an English original plus a Chinese version (`*-zh.md`), cross-linked at the top of each; formulas unchanged in both.
 
 ## Using with Obsidian
 

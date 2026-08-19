@@ -17,6 +17,8 @@ aliases:
 
 # Standard Model refresher — a one-sitting map of the SM
 
+> 中文版: [[standard-model-refresher-zh]]
+
 > **Goal:** refresh, in one sitting, the architecture of the Standard Model taken ~3 years ago — gauge group, content, Lagrangian, Higgs mechanism — with just enough math to remind how it fits together. A *map*, not a derivation; deep dives are linked, not done.
 > **Source:** [[SM_david_tong]] — David Tong, *The Standard Model*, Cambridge Part III. Cited: §0 (intro), §5.1 (structure), §5.2 (EWSB), §3 (QCD), §6 (flavour), §7 (neutrinos).
 > **Companion note:** [[qcd-gtilde-total-derivative]] covers the QCD $\theta$-term side this one only points at.
