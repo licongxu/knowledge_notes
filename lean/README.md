@@ -28,3 +28,14 @@ lake build CosmoProofs.FLRW
 - `CosmoProofs.Birefringence`: isotropic cosmic-birefringence rotation \(\beta=\frac12 g_{\phi\gamma}\Delta\phi\) is additive along the line of sight and vanishes if \(\phi\) does not roll.
 
 These are *identities given the usual background assumptions*, not a derivation of GR.
+
+## Human-readable proofs
+
+Obsidian notes in `ai_notes/lean_proofs/` (same maths, written as ordinary proofs):
+
+- [[flrw-continuity-scaling]] ↔ `CosmoProofs/FLRW.lean`
+- [[flat-lcdm-e2]] ↔ `CosmoProofs/LCDM.lean`
+- [[isotropic-birefringence-rotation]] ↔ `CosmoProofs/Birefringence.lean`
+
+Index: [[lean-proofs-index]].
+
