@@ -2,37 +2,26 @@
 Copyright (c) 2026 Licong Xu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Analysis.Calculus.Deriv.Mul
+import CosmoProofs.Gravity.FriedmannEq
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Tactic
 
 /-!
-# FLRW continuity equation ⇒ density scaling
+# Continuity and density scaling, from the Friedmann equations
 
-In an FLRW background the homogeneous continuity equation for a barotropic fluid
-with constant equation-of-state \(w\) is
+`Gravity.FriedmannEq.continuity_of_friedmann` is the GR result: Einstein + FLRW
+⇒ Friedmann I and II ⇒ \(\dot\rho+3H(\rho+p)=0\).
 
-\[
-\dot\rho + 3 H (\rho + p) = 0, \qquad p = w\rho, \qquad H = \dot a / a.
-\]
-
-This file proves the standard integral: \(\rho\, a^{3(1+w)}\) is conserved.
-Matter (\(w=0\), \(\rho a^3\)) and radiation (\(w=1/3\), \(\rho a^4\)) are
-immediate special cases.
-
-Assumptions are stated explicitly: \(a(t)>0\), and \(a,\rho\) are differentiable.
-We do **not** derive the continuity equation from Einstein's equations — that is
-an input.
+This file integrates that ODE for constant \(w\): \(\rho a^{3(1+w)}\) is conserved.
 -/
 
 open scoped Real
+open CosmoProofs.Gravity.FLRWMetric
+open CosmoProofs.Gravity.FLRWCurvature
+open CosmoProofs.Gravity.FriedmannEq
 
 namespace CosmoProofs.FLRW
-
-/-- Hubble parameter \(H = \dot a / a\). -/
-noncomputable def hubble (a : ℝ → ℝ) (t : ℝ) : ℝ :=
-  deriv a t / a t
 
 /-- Constant-\(w\) barotropic pressure. -/
 def pressure (w : ℝ) (ρ : ℝ → ℝ) (t : ℝ) : ℝ :=
@@ -42,11 +31,21 @@ def pressure (w : ℝ) (ρ : ℝ → ℝ) (t : ℝ) : ℝ :=
 def Continuity (a ρ : ℝ → ℝ) (w t : ℝ) : Prop :=
   deriv ρ t + 3 * hubble a t * (ρ t + pressure w ρ t) = 0
 
+/-- Continuity is a theorem of Friedmann I+II, not an extra postulate. -/
+lemma continuity_of_GR
+    (a : ℝ → ℝ) (h : Regular a) (Gnewton Λ : ℝ) (ρ : ℝ → ℝ) (w : ℝ)
+    (hG : Gnewton ≠ 0)
+    (hρ : Differentiable ℝ ρ)
+    (hI : ∀ t, FriedmannI a Gnewton Λ (ρ t) t)
+    (hII : ∀ t, FriedmannII a Gnewton Λ (ρ t) (pressure w ρ t) t)
+    (t : ℝ) :
+    Continuity a ρ w t :=
+  continuity_of_friedmann a h Gnewton Λ ρ (pressure w ρ) hG hρ hI hII t
+
 /-- The combination that the continuity equation conserves. -/
 noncomputable def conservedDensity (a ρ : ℝ → ℝ) (w t : ℝ) : ℝ :=
   ρ t * a t ^ (3 * (1 + w))
 
-/-- Local form: continuity ⇒ derivative of \(\rho a^{3(1+w)}\) vanishes. -/
 lemma deriv_conservedDensity_eq_zero
     (a ρ : ℝ → ℝ) (w t : ℝ)
     (ha_pos : 0 < a t)
@@ -58,16 +57,13 @@ lemma deriv_conservedDensity_eq_zero
   have ha0 : a t ≠ 0 := ha_pos.ne'
   have hpow : DifferentiableAt ℝ (fun τ => a τ ^ p) t :=
     ha.rpow_const (Or.inl ha0)
-  -- Product rule: (ρ a^p)' = ρ' a^p + ρ (a^p)'
   have hprod :
       deriv (fun τ => ρ τ * a τ ^ p) t =
         deriv ρ t * a t ^ p + ρ t * deriv (fun τ => a τ ^ p) t :=
     deriv_fun_mul hρ hpow
-  -- Power rule: (a^p)' = ȧ p a^{p-1}
   have hpow' :
       deriv (fun τ => a τ ^ p) t = deriv a t * p * a t ^ (p - 1) :=
     deriv_rpow_const ha (Or.inl ha0)
-  -- Continuity rewritten as ρ' a + p ȧ ρ = 0
   have hcont' : deriv ρ t * a t + p * deriv a t * ρ t = 0 := by
     have h := hcont
     dsimp [Continuity, hubble, pressure] at h
@@ -83,7 +79,6 @@ lemma deriv_conservedDensity_eq_zero
           deriv ρ t * a t + p * deriv a t * ρ t := by
       field_simp [ha0]
     rw [← hrewrite, hmul]
-  -- Factor a^{p-1} out of the product-rule expression
   calc
     deriv (fun τ => conservedDensity a ρ w τ) t
         = deriv (fun τ => ρ τ * a τ ^ p) t := rfl
@@ -97,8 +92,6 @@ lemma deriv_conservedDensity_eq_zero
     _ = a t ^ (p - 1) * 0 := by rw [hcont']
     _ = 0 := by ring
 
-/-- Global form: if continuity holds for all time, then \(\rho a^{3(1+w)}\) is
-literally constant. -/
 lemma conservedDensity_const
     (a ρ : ℝ → ℝ) (w : ℝ)
     (ha_pos : ∀ t, 0 < a t)
@@ -113,7 +106,6 @@ lemma conservedDensity_const
   · intro t
     exact deriv_conservedDensity_eq_zero a ρ w t (ha_pos t) (ha t) (hρ t) (hcont t)
 
-/-- Dust / CDM: \(w=0\) ⇒ \(\rho a^3\) is constant. -/
 lemma matter_rho_a3_const
     (a ρ : ℝ → ℝ)
     (ha_pos : ∀ t, 0 < a t)
@@ -125,7 +117,6 @@ lemma matter_rho_a3_const
   simpa [conservedDensity] using
     conservedDensity_const a ρ 0 ha_pos ha hρ hcont t₁ t₂
 
-/-- Radiation: \(w=1/3\) ⇒ \(\rho a^4\) is constant. -/
 lemma radiation_rho_a4_const
     (a ρ : ℝ → ℝ)
     (ha_pos : ∀ t, 0 < a t)
@@ -140,7 +131,6 @@ lemma radiation_rho_a4_const
   rw [hw] at h
   exact h
 
-/-- If \(a(t_0)=1\), conservation evaluates the usual \(\rho(t)=\rho_0 a(t)^{-3(1+w)}\). -/
 lemma rho_of_scale_factor
     (a ρ : ℝ → ℝ) (w t₀ t : ℝ)
     (ha_pos : ∀ τ, 0 < a τ)
@@ -154,9 +144,7 @@ lemma rho_of_scale_factor
   have h1 : a t₀ ^ (3 * (1 + w)) = 1 := by
     rw [ha0, Real.one_rpow]
   rw [h1, mul_one] at h
-  -- ρ t * a^p = ρ t₀  →  ρ t = ρ t₀ * a^{-p}
   have hmul := congrArg (fun x => x * a t ^ (-(3 * (1 + w)))) h
-  -- (ρ t * a^p) * a^{-p} = ρ t₀ * a^{-p}
   rw [mul_assoc, ← Real.rpow_add (ha_pos t), add_neg_cancel, Real.rpow_zero, mul_one] at hmul
   exact hmul
 
